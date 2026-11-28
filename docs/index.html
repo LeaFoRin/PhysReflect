@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafb">
+  <meta name="description" content="PhysReflect: geometry and perception guided diffusion for physically-plausible mirror reflections. SIGGRAPH Asia 2026. Paper, results, inference code, and pretrained models.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhysReflect · SIGGRAPH Asia 2026">
+  <meta property="og:description" content="Geometry and perception guided diffusion for physically-plausible mirror reflections.">
+  <title>PhysReflect · SIGGRAPH Asia 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="PhysReflect home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24" class="mirror-line"/><path d="m5 25 7-17v17Z"/><path d="m27 25-7-17v17Z" class="reflected-mark"/></svg>
+        PhysReflect
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="nav-code" href="https://github.com/LeaFoRin/PhysReflect" aria-label="PhysReflect on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c-4.3 1.3-4.3-2.2-6-2.7M15 21v-3.5c0-1 .1-1.7-.5-2.4 3-.3 6.1-1.5 6.1-6.8 0-1.5-.5-2.7-1.4-3.7.1-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.7 1.4a12.7 12.7 0 0 0-6.6 0C6.1.6 5 1 5 1c-.8 1.8-.3 3.2-.2 3.6a5.4 5.4 0 0 0-1.4 3.7c0 5.3 3.1 6.5 6.1 6.8-.5.5-.6 1.2-.5 2.4V21"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-width" id="top" aria-labelledby="project-title">
+      <p class="venue">SIGGRAPH Asia 2026 <span>Conference Papers</span></p>
+      <h1 id="project-title">Phys<span>Reflect</span></h1>
+      <p class="paper-title">Geometry and Perception Guided Diffusion<br class="desktop-break"> for Physically-Plausible Mirror Reflections</p>
+      <div class="authors" aria-label="Authors">
+        <span>Shuheng Ge</span><span>Hongwei Ren</span><span>Li Zhang</span><span>Xiangqian Wu</span>
+      </div>
+      <p class="affiliation">Harbin Institute of Technology</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://dl.acm.org/doi/10.1145/3829340.3842250">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8Z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>Paper
+        </a>
+        <a class="button" href="https://github.com/LeaFoRin/PhysReflect">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Code
+        </a>
+        <a class="button" href="https://drive.google.com/drive/folders/1ombIge3e_bAvOn24rcQLhxfCzZ44wFpG?usp=sharing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.5"/></svg>Pretrained models
+        </a>
+      </div>
+
+      <div class="showcase" aria-label="Selected PhysReflect results">
+        <div class="showcase-heading"><span class="eyebrow">A clearer reflection of the physical world</span><span class="showcase-note">Selected PhysReflect outputs</span></div>
+        <div class="showcase-grid">
+          <a class="showcase-card" href="#results" data-show-result="single">
+            <div class="scene"><img src="assets/single-reflection.png" width="512" height="512" alt="PhysReflect output: a green ceramic plant pot and its reflection in a mirror." fetchpriority="high"></div>
+            <div class="scene-label"><span>Single-object</span><span>Shape &amp; appearance</span></div>
+          </a>
+          <a class="showcase-card" href="#results" data-show-result="multi">
+            <div class="scene sheet-scene multi-scene"><img src="assets/multi-comparison.webp" width="2800" height="1878" alt="PhysReflect output: white and brown vases with their reflections, from the multi-object comparison." decoding="async"></div>
+            <div class="scene-label"><span>Multi-object</span><span>Spatial relationships</span></div>
+          </a>
+          <a class="showcase-card portrait-card" href="#results" data-show-result="real">
+            <div class="scene sheet-scene real-scene"><img src="assets/real-world-comparison.webp" width="2800" height="2415" alt="PhysReflect MSD output: headphones reflected in a small tabletop mirror." decoding="async"></div>
+            <div class="scene-label"><span>Real-world</span><span>MSD photographs</span></div>
+          </a>
+        </div>
+        <p class="showcase-caption">From individual objects to complex scenes and real photographs. The green outline in the synthetic comparison marks a geometric reference.</p>
+      </div>
+    </section>
+
+    <section class="overview page-width section-space" id="overview" aria-labelledby="overview-title">
+      <div class="section-intro">
+        <p class="eyebrow">The idea</p>
+        <h2 id="overview-title">Good reflections<br>need more than realism.</h2>
+      </div>
+      <div class="overview-copy">
+        <p class="lead">A reflection should look convincing—and agree with the scene in front of the mirror.</p>
+        <p>Diffusion models can generate realistic images while misplacing or distorting reflected objects. PhysReflect improves mirror reflection inpainting through geometry and perception guidance, encouraging spatial alignment while preserving object appearance and coherent illumination.</p>
+        <p>Built on <a href="https://mirror-verse.github.io/">MirrorVerse</a>, the method is evaluated on synthetic single-object and multi-object scenes, as well as real-world photographs. Its guidance is used during training, preserving the original inference pipeline.</p>
+      </div>
+    </section>
+
+    <section class="method-section" aria-labelledby="method-title">
+      <div class="page-width section-space">
+        <div class="section-heading">
+          <div><p class="eyebrow">Method at a glance</p><h2 id="method-title">Geometry meets perception.</h2></div>
+          <a class="text-link" href="https://dl.acm.org/doi/10.1145/3829340.3842250">Explore the paper</a>
+        </div>
+        <div class="principles">
+          <article>
+            <svg class="principle-art" viewBox="0 0 240 96" aria-hidden="true"><path class="art-floor" d="M20 75h200"/><path class="art-mirror" d="M120 10v76"/><path class="art-solid" d="M59 72V42l30-17v47Z"/><path class="art-reflection" d="M181 72V42l-30-17v47Z"/><path class="art-dashed" d="M59 42h122M89 25h62"/></svg>
+            <h3>Mirror-aware geometry</h3>
+            <p>Planar mirror geometry guides the relationship between source objects and their reflections, encouraging consistent placement and boundaries.</p>
+          </article>
+          <article>
+            <svg class="principle-art" viewBox="0 0 240 96" aria-hidden="true"><path class="art-mirror" d="M120 10v76"/><rect class="art-solid" x="49" y="23" width="42" height="50" rx="13"/><rect class="art-reflection" x="149" y="23" width="42" height="50" rx="13"/><path class="art-detail" d="M60 38h20M160 38h20M60 48h20M160 48h20M60 58h12M168 58h12"/><path class="art-dashed" d="M97 48h46"/></svg>
+            <h3>Consistent appearance</h3>
+            <p>Perceptual cues complement geometry to preserve object identity, local structure, and coherent low-frequency illumination.</p>
+          </article>
+          <article>
+            <svg class="principle-art" viewBox="0 0 240 96" aria-hidden="true"><rect class="art-reflection" x="26" y="23" width="42" height="50" rx="5"/><rect class="art-solid" x="92" y="23" width="56" height="50" rx="5"/><rect class="art-reflection" x="172" y="23" width="42" height="50" rx="5"/><path class="art-connection" d="M68 48h24M148 48h24"/><path class="art-detail" d="m109 49 8 8 15-17M37 36h20M37 47h20M37 58h12"/><path class="art-detail" d="M193 33v30m-13-5 8-17v17m18 0-8-17v17"/></svg>
+            <h3>Same inference pipeline</h3>
+            <p>PhysReflect retains the baseline architecture and conditioning inputs. Auxiliary guidance adds no inference-time computation.</p>
+          </article>
+        </div>
+        <div class="inference-note"><span class="small-label">At inference</span><p>Masked RGB image · Mirror mask · Depth · Text prompt</p><span class="pipeline-line" aria-hidden="true"></span><strong>PhysReflect</strong><span class="pipeline-line" aria-hidden="true"></span><p>Completed reflection</p></div>
+      </div>
+    </section>
+
+    <section class="results-section page-width section-space" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Qualitative results</p><h2 id="results-title">A closer look in the mirror.</h2></div>
+        <p class="heading-note">Comparisons from the paper</p>
+      </div>
+      <div class="result-tabs" role="tablist" aria-label="Result categories">
+        <button id="tab-single" type="button" role="tab" aria-selected="true" aria-controls="panel-single" data-tab="single">Single-object <span>MirrorBenchV2</span></button>
+        <button id="tab-multi" type="button" role="tab" aria-selected="false" aria-controls="panel-multi" tabindex="-1" data-tab="multi">Multi-object <span>MirrorBenchV2</span></button>
+        <button id="tab-real" type="button" role="tab" aria-selected="false" aria-controls="panel-real" tabindex="-1" data-tab="real">Real-world <span>MSD</span></button>
+      </div>
+      <div class="result-panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single" tabindex="0">
+        <div class="result-description"><p>Object alignment, appearance, and reflection boundaries across single-object scenes.</p><button class="enlarge-button" type="button" data-enlarge="single" aria-label="Enlarge single-object comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge</button></div>
+        <figure><img src="assets/single-comparison.webp" width="2800" height="1878" loading="lazy" alt="Four single-object comparisons. Columns: Input, BrushNet-FT, MirrorFusion, MirrorVerse, Ours, and ground truth. Examples include a slab, sofa, wooden crate, and barrel."><figcaption><strong>Ours</strong> denotes PhysReflect. Green outlines indicate geometric reference regions. GT denotes ground truth.</figcaption></figure>
+      </div>
+      <div class="result-panel" id="panel-multi" role="tabpanel" aria-labelledby="tab-multi" tabindex="0" hidden>
+        <div class="result-description"><p>Scenes with multiple objects, occlusions, and varied depth.</p><button class="enlarge-button" type="button" data-enlarge="multi" aria-label="Enlarge multi-object comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge</button></div>
+        <figure><img src="assets/multi-comparison.webp" width="2800" height="1878" loading="lazy" alt="Four multi-object comparisons. Columns: Input, BrushNet-FT, MirrorFusion, MirrorVerse, Ours, and ground truth. Scenes contain chairs, upholstered furniture, vases, and cabinets."><figcaption><strong>Ours</strong> denotes PhysReflect. Green outlines indicate geometric reference regions. GT denotes ground truth.</figcaption></figure>
+      </div>
+      <div class="result-panel" id="panel-real" role="tabpanel" aria-labelledby="tab-real" tabindex="0" hidden>
+        <div class="result-description"><p>Mirror reflections in real photographs, with natural lighting and clutter.</p><button class="enlarge-button" type="button" data-enlarge="real" aria-label="Enlarge real-world comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Enlarge</button></div>
+        <figure><img src="assets/real-world-comparison.webp" width="2800" height="2415" loading="lazy" alt="Four MSD comparisons showing headphones, a bottle, a wooden mallet, and toys. Columns: MirrorVerse, MirrorVerse-FT, Ours, Ours-FT, and Reference."><figcaption><strong>Ours</strong> shows direct generalization; <strong>Ours-FT</strong> uses the MSD-fine-tuned model. Reference is the original photograph.</figcaption></figure>
+      </div>
+      <p class="scope-note">Scope: the method focuses on scenes with one dominant planar mirror. See the paper for the evaluation protocol and limitations.</p>
+    </section>
+
+    <section class="resources-section" id="resources" aria-labelledby="resources-title">
+      <div class="page-width section-space">
+        <div class="section-heading"><div><p class="eyebrow">Open resources</p><h2 id="resources-title">Explore. Download. Reproduce.</h2></div><a class="text-link" href="https://github.com/LeaFoRin/PhysReflect#inference">Inference guide</a></div>
+        <div class="resources-grid">
+          <div class="models">
+            <h3>Pretrained checkpoints</h3>
+            <p class="muted">Three model releases for different scene settings.</p>
+            <div class="model-row"><div><h4>Single-object</h4><p>Synthetic single-object scenes</p></div><span class="model-meta">FP32 · 5.91 GB</span><a href="https://drive.google.com/file/d/19K-WKom6fmEHWElie4HFvBdJvSbVUo8r/view" aria-label="Download single-object model">Download</a></div>
+            <div class="model-row"><div><h4>Multi-object</h4><p>Synthetic multi-object scenes</p></div><span class="model-meta">FP32 · 5.91 GB</span><a href="https://drive.google.com/file/d/1IxghAI1k1D0VTwcfBuXdK5olEHWeh1nb/view" aria-label="Download multi-object model">Download</a></div>
+            <div class="model-row"><div><h4>MSD</h4><p>Real-world mirror photographs</p></div><span class="model-meta">FP32 · 5.91 GB</span><a href="https://drive.google.com/file/d/1rFw8WGrwR0jbFGEw5tPL_L2SPHRyNQMs/view" aria-label="Download MSD model">Download</a></div>
+            <p class="download-note">Archives include model weights and configurations. Inference loads FP16 by default. See <a href="https://github.com/LeaFoRin/PhysReflect#pretrained-checkpoints">setup and checksum instructions</a>.</p>
+          </div>
+          <aside class="release-status" aria-labelledby="release-title">
+            <p class="small-label">Available now</p><h3 id="release-title">Ready for inference.</h3>
+            <ul><li><span class="status-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m4 9 3 3 7-7"/></svg></span><div><a href="https://github.com/LeaFoRin/PhysReflect/tree/main/inference-code">Inference code</a><time datetime="2026-11-22">November 22, 2026</time></div></li><li><span class="status-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m4 9 3 3 7-7"/></svg></span><div><a href="https://drive.google.com/drive/folders/1ombIge3e_bAvOn24rcQLhxfCzZ44wFpG?usp=sharing">Pretrained checkpoints</a><time datetime="2026-11-22">November 22, 2026</time></div></li><li><span class="status-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m4 9 3 3 7-7"/></svg></span><div><a href="https://github.com/LeaFoRin/PhysReflect#getting-started">Environment &amp; dependencies</a><time datetime="2026-11-22">November 22, 2026</time></div></li></ul>
+            <a class="release-plan-link" href="https://github.com/LeaFoRin/PhysReflect#release-plan">View the full release plan</a>
+          </aside>
+        </div>
+        <div class="datasets">
+          <div><h3>Datasets</h3><p>We build on established synthetic and real-world mirror datasets.</p></div>
+          <div><h4><a href="https://huggingface.co/datasets/ankitIIsc/SynMirrorV2">SynMirrorV2</a></h4><p>207K synthetic samples with RGB, depth, normal maps, and segmentation masks. Introduced by MirrorVerse.</p></div>
+          <div><h4><a href="https://mhaiyang.github.io/ICCV2019_MirrorNet/index.html">MSD</a></h4><p>4,018 real-world images with pixel-level mirror masks, introduced in <em>Where Is My Mirror?</em> (ICCV 2019).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation-section page-width section-space" id="citation" aria-labelledby="citation-title">
+      <div class="section-heading"><div><p class="eyebrow">Citation</p><h2 id="citation-title">Building on PhysReflect?</h2></div><a class="text-link" href="assets/physreflect.bib" download>Download .bib</a></div>
+      <p>If you use PhysReflect in your research, please cite our paper.</p>
+      <div class="citation-box"><div class="code-heading"><span>BibTeX</span><button id="copy-citation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy citation</span></button></div>
+        <pre><code id="bibtex">@inproceedings{ge2026physreflect,
+  author    = {Ge, Shuheng and Ren, Hongwei and Zhang, Li and Wu, Xiangqian},
+  title     = {{PhysReflect}: Geometry and Perception Guided Diffusion for Physically-Plausible Mirror Reflections},
+  booktitle = {Proceedings of the SIGGRAPH Asia 2026 Conference Papers},
+  series    = {SA Conference Papers '26},
+  year      = {2026},
+  pages     = {1--11},
+  publisher = {ACM},
+  doi       = {10.1145/3829340.3842250},
+  url       = {https://doi.org/10.1145/3829340.3842250}
+}</code></pre>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      <p class="acknowledgement">We thank the <a href="https://mirror-verse.github.io/">MirrorVerse</a> authors for the baseline and SynMirrorV2 dataset. Please also cite their work when using these resources.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-width"><a class="wordmark" href="#top">PhysReflect</a><p>Harbin Institute of Technology · SIGGRAPH Asia 2026</p><a href="https://github.com/LeaFoRin/PhysReflect/issues">Questions &amp; feedback</a></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="dialog-title"><div class="dialog-toolbar"><h2 id="dialog-title">Comparison</h2><button type="button" id="close-dialog" aria-label="Close enlarged comparison">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image-wrap"><img id="dialog-image" alt=""></div><p id="dialog-caption"></p></dialog>
+</body>
+</html>
