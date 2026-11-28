@@ -4,11 +4,11 @@
 
 **The paper has been accepted by SIGGRAPH Asia 2026.**
 
-**[Paper — ACM Digital Library](https://dl.acm.org/doi/10.1145/3829340.3842250)**
+**[Paper — ACM Digital Library](https://dl.acm.org/doi/10.1145/3829340.3842250) · [Project Page](https://leaforin.github.io/PhysReflect/)**
 
 ## Release Status
 
-**Last updated: 2026-11-22.** Inference code, dependency setup, and three pretrained PhysReflect checkpoints are available.
+**Last updated: 2026-11-29.** The project page, inference code, dependency setup, and three pretrained PhysReflect checkpoints are available.
 
 **[Download pretrained checkpoints (Google Drive)](https://drive.google.com/drive/folders/1ombIge3e_bAvOn24rcQLhxfCzZ44wFpG?usp=sharing)** — single-object, multi-object, and MSD models.
 
@@ -69,6 +69,7 @@ Baseline code, checkpoints, and usage instructions are maintained by the [Mirror
 
 ## Release Plan
 
+- ✅ **2026-11-29** — [Project page](https://leaforin.github.io/PhysReflect/)
 - ✅ **2026-11-22** — [Inference code](inference-code/)
 - ✅ **2026-11-22** — [Pretrained PhysReflect checkpoints: single-object, multi-object, and MSD](#pretrained-checkpoints)
 - ✅ **2026-11-22** — [Inference environment and dependency instructions](#getting-started)
